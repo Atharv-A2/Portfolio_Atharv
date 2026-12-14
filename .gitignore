@@ -1,0 +1,29 @@
+# Dependencies (CI reinstalls them with `npm ci` from package-lock.json)
+node_modules/
+
+# npm / tool logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+*.log
+
+# Linter caches
+.eslintcache
+.stylelintcache
+
+# Environment / secrets
+.env
+.env.*
+
+# Editor and IDE settings
+.vscode/
+.idea/
+*.swp
+
+# Local Claude Code settings
+.claude/settings.local.json
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini

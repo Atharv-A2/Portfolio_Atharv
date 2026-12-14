@@ -11,7 +11,7 @@ ScrollReveal().reveal('.clients-item', {
     reset: true
 });
 ScrollReveal().reveal('.skills-progress-bg', {
-    origin: left,
+    origin: 'left',
     distance: "50px",
     interval: 100,
     duration: 1000,

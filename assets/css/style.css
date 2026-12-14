@@ -1,6 +1,6 @@
-/*-----------------------------------*\
+/* -----------------------------------*\
   #style.css
-\*-----------------------------------*/
+\*----------------------------------- */
 
 
 /**
@@ -11,12 +11,11 @@
 
 
 
-/*-----------------------------------*\
+/* -----------------------------------*\
   #CUSTOM PROPERTY
-\*-----------------------------------*/
+\*----------------------------------- */
 
 :root {
-
   /**
    * colors
    */
@@ -25,49 +24,49 @@
 
   --bg-gradient-onyx: linear-gradient(
     to bottom right, 
-    hsl(240, 1%, 25%) 3%, 
-    hsl(0, 0%, 19%) 97%
+    hsl(240deg 1% 25%) 3%, 
+    hsl(0deg 0% 19%) 97%
   );
   --bg-gradient-jet: linear-gradient(
     to bottom right, 
-    hsla(240, 1%, 18%, 0.251) 0%, 
-    hsla(240, 2%, 11%, 0) 100%
-  ), hsl(240, 2%, 13%);
+    hsl(240deg 1% 18% / 25.1%) 0%, 
+    hsl(240deg 2% 11% / 0%) 100%
+  ), hsl(240deg 2% 13%);
   --bg-gradient-yellow-1: linear-gradient(
     to bottom right, 
-    hsl(45, 100%, 71%) 0%, 
-    hsla(36, 100%, 69%, 0) 50%
+    hsl(45deg 100% 71%) 0%, 
+    hsl(36deg 100% 69% / 0%) 50%
   );
   --bg-gradient-yellow-2: linear-gradient(
     135deg, 
-    hsla(45, 100%, 71%, 0.251) 0%, 
-    hsla(35, 100%, 68%, 0) 59.86%
-  ), hsl(240, 2%, 13%);
+    hsl(45deg 100% 71% / 25.1%) 0%, 
+    hsl(35deg 100% 68% / 0%) 59.86%
+  ), hsl(240deg 2% 13%);
   --border-gradient-onyx: linear-gradient(
     to bottom right, 
-    hsl(0, 0%, 25%) 0%, 
-    hsla(0, 0%, 25%, 0) 50%
+    hsl(0deg 0% 25%) 0%, 
+    hsl(0deg 0% 25% / 0%) 50%
   );
   --text-gradient-yellow: linear-gradient(
     to right, 
-    hsl(45, 100%, 72%), 
-    hsl(35, 100%, 68%)
+    hsl(45deg 100% 72%), 
+    hsl(35deg 100% 68%)
   );
 
   /* solid */
 
-  --jet: hsl(0, 0%, 22%);
-  --onyx: hsl(240, 1%, 17%);
-  --eerie-black-1: hsl(240, 2%, 13%);
-  --eerie-black-2: hsl(240, 2%, 12%);
-  --smoky-black: hsl(0, 0%, 7%);
-  --white-1: hsl(0, 0%, 100%);
-  --white-2: hsl(0, 0%, 98%);
-  --orange-yellow-crayola: hsl(45, 100%, 72%);
-  --vegas-gold: hsl(45, 54%, 58%);
-  --light-gray: hsl(0, 0%, 84%);
-  --light-gray-70: hsla(0, 0%, 84%, 0.7);
-  --bittersweet-shimmer: hsl(0, 43%, 51%);
+  --jet: hsl(0deg 0% 22%);
+  --onyx: hsl(240deg 1% 17%);
+  --eerie-black-1: hsl(240deg 2% 13%);
+  --eerie-black-2: hsl(240deg 2% 12%);
+  --smoky-black: hsl(0deg 0% 7%);
+  --white-1: hsl(0deg 0% 100%);
+  --white-2: hsl(0deg 0% 98%);
+  --orange-yellow-crayola: hsl(45deg 100% 72%);
+  --vegas-gold: hsl(45deg 54% 58%);
+  --light-gray: hsl(0deg 0% 84%);
+  --light-gray-70: hsl(0deg 0% 84% / 70%);
+  --bittersweet-shimmer: hsl(0deg 43% 51%);
 
   /**
    * typography
@@ -96,11 +95,11 @@
    * shadow
    */
   
-  --shadow-1: -4px 8px 24px hsla(0, 0%, 0%, 0.25);
-  --shadow-2: 0 16px 30px hsla(0, 0%, 0%, 0.25);
-  --shadow-3: 0 16px 40px hsla(0, 0%, 0%, 0.25);
-  --shadow-4: 0 25px 50px hsla(0, 0%, 0%, 0.15);
-  --shadow-5: 0 24px 80px hsla(0, 0%, 0%, 0.25);
+  --shadow-1: -4px 8px 24px hsl(0deg 0% 0% / 25%);
+  --shadow-2: 0 16px 30px hsl(0deg 0% 0% / 25%);
+  --shadow-3: 0 16px 40px hsl(0deg 0% 0% / 25%);
+  --shadow-4: 0 25px 50px hsl(0deg 0% 0% / 15%);
+  --shadow-5: 0 24px 80px hsl(0deg 0% 0% / 25%);
 
   /**
    * transition
@@ -115,9 +114,9 @@
 
 
 
-/*-----------------------------------*\
+/* -----------------------------------*\
   #RESET
-\*-----------------------------------*/
+\*----------------------------------- */
 
 *, *::before, *::after {
   margin: 0;
@@ -161,9 +160,9 @@ body { background: var(--smoky-black); }
 
 
 
-/*-----------------------------------*\
+/* -----------------------------------*\
   #REUSED STYLE
-\*-----------------------------------*/
+\*----------------------------------- */
 
 .sidebar,
 article {
@@ -175,6 +174,7 @@ article {
   z-index: 1;
   animation: slidein 500ms ease forwards;
 }
+
 @keyframes slidein {
   0% {
     transform: translateX(-250px);
@@ -252,6 +252,9 @@ article.active {
 .article-title {
   position: relative;
   padding-bottom: 7px;
+  margin-bottom: 30px;
+  display: inline-block;
+  margin-right: 5px;
 }
 
 .article-title::after {
@@ -306,9 +309,9 @@ article.active {
 
 
 
-/*-----------------------------------*\
+/* -----------------------------------*\
   #MAIN
-\*-----------------------------------*/
+\*----------------------------------- */
 
 main {
   margin: 15px 12px;
@@ -320,9 +323,9 @@ main {
 
 
 
-/*-----------------------------------*\
+/* -----------------------------------*\
   #SIDEBAR
-\*-----------------------------------*/
+\*----------------------------------- */
 
 .sidebar {
   margin-bottom: 15px;
@@ -331,6 +334,7 @@ main {
   transition: var(--transition-2);
   animation: slidein 500ms ease forwards;
 }
+
 @keyframes slidein {
   0% {
     transform: translateX(-100px);
@@ -356,6 +360,10 @@ main {
   border-radius: 20px;
 }
 
+.avatar-box img { border-radius: 15px; }
+
+.static-title { margin-left: 3.25px; }
+
 .info-content .name {
   color: var(--white-2);
   font-size: var(--fs-3);
@@ -377,7 +385,7 @@ main {
   justify-content: center;
 }
 
-.info_more-btn {
+.info-more-btn {
   position: absolute;
   top: -15px;
   right: -15px;
@@ -391,7 +399,7 @@ main {
   z-index: 1;
 }
 
-.info_more-btn::before {
+.info-more-btn::before {
   content: "";
   position: absolute;
   inset: 1px;
@@ -401,21 +409,21 @@ main {
   z-index: -1;
 }
 
-.info_more-btn:hover,
-.info_more-btn:focus { background: var(--bg-gradient-yellow-1); }
+.info-more-btn:hover,
+.info-more-btn:focus { background: var(--bg-gradient-yellow-1); }
 
-.info_more-btn:hover::before,
-.info_more-btn:focus::before { background: var(--bg-gradient-yellow-2); }
+.info-more-btn:hover::before,
+.info-more-btn:focus::before { background: var(--bg-gradient-yellow-2); }
 
-.info_more-btn span { display: none; }
+.info-more-btn span { display: none; }
 
-.sidebar-info_more {
+.sidebar-info-more {
   opacity: 0;
   visibility: hidden;
   transition: var(--transition-2);
 }
 
-.sidebar.active .sidebar-info_more {
+.sidebar.active .sidebar-info-more {
   opacity: 1;
   visibility: visible;
 }
@@ -473,16 +481,16 @@ main {
 
 
 
-/*-----------------------------------*\
+/* -----------------------------------*\
   #NAVBAR
-\*-----------------------------------*/
+\*----------------------------------- */
 
 .navbar {
   position: fixed;
   bottom: 0;
   left: 0;
   width: 100%;
-  background: hsla(240, 1%, 17%, 0.75);
+  background: hsl(240deg 1% 17% / 75%);
   backdrop-filter: blur(10px);
   border: 1px solid var(--jet);
   border-radius: 12px 12px 0 0;
@@ -514,9 +522,9 @@ main {
 
 
 
-/*-----------------------------------*\
+/* -----------------------------------*\
   #ABOUT
-\*-----------------------------------*/
+\*----------------------------------- */
 
 .about .article-title { margin-bottom: 15px; }
 
@@ -664,7 +672,7 @@ main {
   left: 0;
   width: 100%;
   height: 100vh;
-  background: hsl(0, 0%, 5%);
+  background: hsl(0deg 0% 5%);
   opacity: 0;
   visibility: hidden;
   pointer-events: none;
@@ -758,7 +766,6 @@ main {
   gap: 15px;
   margin: 0 -15px;
   padding: 25px;
-  padding-bottom: 25px;
   overflow-x: auto;
   scroll-behavior: smooth;
   overscroll-behavior-inline: contain;
@@ -794,7 +801,6 @@ main {
 .tagm {
   text-decoration: none;
   color: #c7b99b;
-  font-weight: medium;
   padding: 4px 6px;
   border-radius: 5px;
   transition: all 0.3s ease;
@@ -808,7 +814,7 @@ main {
 }
 
 
-@media (max-width: 768px) {
+@media (width <= 768px) {
   .tag-cloud {
     display: flex;
     flex-wrap: wrap;
@@ -851,28 +857,30 @@ main {
 
 
 
-/*-----------------------------------*\
+/* -----------------------------------*\
   #RESUME
-\*-----------------------------------*/
-
-.article-title { margin-bottom: 30px; }
+\*----------------------------------- */
 
 /**
  * Resume Downloader Button 
  */
 
-.article-title, .resume-header {
+.resume-header {
   display: inline-block;
   margin-right: 5px;
+
   /* Adds some space between title and button */
 }
-@media (max-width: 450px) {
+
+@media (width <= 450px) {
   .resume-header {
       display: flex;
       justify-content: space-between;
       margin-right: 5px;
+
       /* Adds some space between title and button */
     }
+
     .resume-download-button svg {
       fill: #f0f0f0;
       width: 14px;
@@ -885,12 +893,14 @@ main {
   padding: 4px;
   background-color: transparent;
   transition: transform 0.3s ease;
+
   /* Smooth scaling transition */
   cursor: pointer;
 }
 
 .resume-download-button:hover {
   transform: scale(1.2);
+
   /* Scale up when hovered */
 }
 
@@ -967,6 +977,8 @@ main {
   line-height: 1.6;
 }
 
+.timeline-sublist { color: var(--light-gray); }
+
 
 /**
  * skills 
@@ -1005,13 +1017,21 @@ main {
   border-radius: inherit;
 }
 
+.progress-50 { width: 50%; }
+
+.progress-70 { width: 70%; }
+
+.progress-80 { width: 80%; }
+
+.progress-90 { width: 90%; }
 
 
 
 
-/*-----------------------------------*\
+
+/* -----------------------------------*\
   #PORTFOLIO
-\*-----------------------------------*/
+\*----------------------------------- */
 
 .filter-list { display: none; }
 
@@ -1068,7 +1088,7 @@ main {
   border-radius: 8px;
 }
 
-.select-item button:hover { --eerie-black-2: hsl(240, 2%, 20%); }
+.select-item button:hover { --eerie-black-2: hsl(240deg 2% 20%); }
 
 .project-list {
   display: grid;
@@ -1081,10 +1101,10 @@ main {
 
 .project-item.active {
   display: block;
-  animation: scaleUp 0.25s ease forwards;
+  animation: scale-up 0.25s ease forwards;
 }
 
-@keyframes scaleUp {
+@keyframes scale-up {
   0% { transform: scale(0.5); }
   100% { transform: scale(1); }
 }
@@ -1112,7 +1132,7 @@ main {
   transition: var(--transition-1);
 }
 
-.project-item > a:hover .project-img::before { background: hsla(0, 0%, 0%, 0.5); }
+.project-item > a:hover .project-img::before { background: hsl(0deg 0% 0% / 50%); }
 
 .project-item-icon-box {
   --scale: 0.8;
@@ -1133,11 +1153,13 @@ main {
 
 .project-item > a:hover .project-item-icon-box {
   --scale: 1;
+
   opacity: 1;
 }
 
 .project-item-icon-box ion-icon { --ionicon-stroke-width: 50px; }
 
+/* stylelint-disable-next-line no-descending-specificity -- different elements than .clients-item img */
 .project-img img {
   width: 100%;
   height: 100%;
@@ -1168,9 +1190,9 @@ main {
 
 
 
-/*-----------------------------------*\
+/* -----------------------------------*\
   #BLOG
-\*-----------------------------------*/
+\*----------------------------------- */
 
 .blog-posts { margin-bottom: 10px; }
 
@@ -1205,6 +1227,7 @@ main {
   overflow: hidden;
 }
 
+/* stylelint-disable-next-line no-descending-specificity -- different elements than .clients-item img */
 .blog-banner-box img {
   width: 100%;
   height: 100%;
@@ -1256,9 +1279,9 @@ main {
 
 
 
-/*-----------------------------------*\
+/* -----------------------------------*\
   #CONTACT
-\*-----------------------------------*/
+\*----------------------------------- */
 
 .mapbox {
   position: relative;
@@ -1363,16 +1386,15 @@ textarea.form-input::-webkit-resizer { display: none; }
 
 
 
-/*-----------------------------------*\
+/* -----------------------------------*\
   #RESPONSIVE
-\*-----------------------------------*/
+\*----------------------------------- */
 
 /**
  * responsive larger than 450px screen
  */
 
-@media (min-width: 450px) {
-
+@media (width >= 450px) {
   /**
    * client
    */
@@ -1398,14 +1420,12 @@ textarea.form-input::-webkit-resizer { display: none; }
  * responsive larger than 580px screen
  */
 
-@media (min-width: 580px) {
-
+@media (width >= 580px) {
   /**
    * CUSTOM PROPERTY
    */
 
   :root {
-
     /**
      * typography
      */
@@ -1483,18 +1503,18 @@ textarea.form-input::-webkit-resizer { display: none; }
 
   .info-content .title { padding: 5px 18px; }
 
-  .info_more-btn {
+  .info-more-btn {
     top: -30px;
     right: -30px;
     padding: 10px 15px;
   }
 
-  .info_more-btn span {
+  .info-more-btn span {
     display: block;
     font-size: var(--fs-8);
   }
 
-  .info_more-btn ion-icon { display: none; }
+  .info-more-btn ion-icon { display: none; }
 
   .separator { margin: 32px 0; }
 
@@ -1538,11 +1558,11 @@ textarea.form-input::-webkit-resizer { display: none; }
   }
 
   .service-list :hover {
-    outline: 2px solid rgb(231, 179, 82);
+    outline: 2px solid rgb(231 179 82);
   }
 
   .service-item :hover {
-    outline: 0px;
+    outline: 0;
   }
 
   .service-icon-box {
@@ -1680,6 +1700,7 @@ textarea.form-input::-webkit-resizer { display: none; }
 
   .form-btn {
     --fs-6: 16px;
+
     padding: 16px 20px;
   }
 
@@ -1695,13 +1716,13 @@ textarea.form-input::-webkit-resizer { display: none; }
  * responsive larger than 768px screen
  */
 
-@media (min-width: 768px) {
-
+@media (width >= 768px) {
   /**
    * REUSED STYLE
    */
 
   .sidebar, article { width: 700px; animation: slidein 500ms ease forwards;}
+
     @keyframes slidein {
       25% {
         transform: translateX(-250px);
@@ -1804,21 +1825,19 @@ textarea.form-input::-webkit-resizer { display: none; }
  * responsive larger than 1024px screen
  */
 
-@media (min-width: 1024px) {
-
+@media (width >= 1024px) {
   /**
    * CUSTOM PROPERTY
    */
 
   :root {
-
     /**
     * shadow
     */
 
-    --shadow-1: -4px 8px 24px hsla(0, 0%, 0%, 0.125);
-    --shadow-2: 0 16px 30px hsla(0, 0%, 0%, 0.125);
-    --shadow-3: 0 16px 40px hsla(0, 0%, 0%, 0.125);
+    --shadow-1: -4px 8px 24px hsl(0deg 0% 0% / 12.5%);
+    --shadow-2: 0 16px 30px hsl(0deg 0% 0% / 12.5%);
+    --shadow-3: 0 16px 40px hsl(0deg 0% 0% / 12.5%);
 
   }
 
@@ -1833,6 +1852,7 @@ textarea.form-input::-webkit-resizer { display: none; }
     box-shadow: var(--shadow-5);
     animation: slidein 500ms ease forwards;
   }
+
   @keyframes slidein {
     0% {
       transform: translateX(-100px);
@@ -1865,10 +1885,7 @@ textarea.form-input::-webkit-resizer { display: none; }
 
   .navbar {
     position: absolute;
-    bottom: auto;
-    top: 0;
-    left: auto;
-    right: 0;
+    inset: 0 0 auto auto;
     width: max-content;
     border-radius: 0 20px;
     padding: 0 20px;
@@ -1929,8 +1946,7 @@ textarea.form-input::-webkit-resizer { display: none; }
  * responsive larger than 1250px screen
  */
 
-@media (min-width: 1250px) {
-
+@media (width >= 1250px) {
   /**
    * RESET
    */
@@ -1941,13 +1957,13 @@ textarea.form-input::-webkit-resizer { display: none; }
 
   body::-webkit-scrollbar-thumb {
     border: 5px solid var(--smoky-black);
-    background: hsla(0, 0%, 100%, 0.1);
+    background: hsl(0deg 0% 100% / 10%);
     border-radius: 20px;
-    box-shadow: inset 1px 1px 0 hsla(0, 0%, 100%, 0.11),
-                inset -1px -1px 0 hsla(0, 0%, 100%, 0.11);
+    box-shadow: inset 1px 1px 0 hsl(0deg 0% 100% / 11%),
+                inset -1px -1px 0 hsl(0deg 0% 100% / 11%);
   }
 
-  body::-webkit-scrollbar-thumb:hover { background: hsla(0, 0%, 100%, 0.15); }
+  body::-webkit-scrollbar-thumb:hover { background: hsl(0deg 0% 100% / 15%); }
 
   body::-webkit-scrollbar-button { height: 60px; }
 
@@ -1958,6 +1974,7 @@ textarea.form-input::-webkit-resizer { display: none; }
    */
 
   .sidebar, article { width: auto; animation: slidein 500ms ease forwards;}
+
     @keyframes slidein {
       25% {
         transform: translateX(-100px);
@@ -2024,9 +2041,9 @@ textarea.form-input::-webkit-resizer { display: none; }
 
   .info-content .title { margin: auto; }
 
-  .info_more-btn { display: none; }
+  .info-more-btn { display: none; }
 
-  .sidebar-info_more {
+  .sidebar-info-more {
     opacity: 1;
     visibility: visible;
   }
@@ -2041,6 +2058,7 @@ textarea.form-input::-webkit-resizer { display: none; }
 
   .contact-info :is(.contact-link, time, address) {
     --fs-7: 14px;
+
     font-weight: var(--fw-300);
   }
 
