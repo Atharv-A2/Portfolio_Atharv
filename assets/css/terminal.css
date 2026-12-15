@@ -1,0 +1,244 @@
+/* Ubuntu-style terminal window */
+.ut-launcher {
+  position: fixed;
+  right: 22px;
+  bottom: 22px;
+  z-index: 1000;
+  width: 56px;
+  height: 56px;
+  border: 2px solid #f7f2f5;
+  border-radius: 14px;
+  background: #300a24;
+  color: #fff;
+  font: 700 1.3rem "Ubuntu Mono", Consolas, monospace;
+  cursor: pointer;
+  box-shadow: 0 10px 30px rgb(0 0 0 / 50%);
+  transition: transform 0.2s ease;
+}
+
+.ut-launcher:hover {
+  transform: translateY(-3px);
+}
+
+.ut-window {
+  position: fixed;
+  right: 22px;
+  bottom: 92px;
+  z-index: 1300;
+  display: flex;
+  flex-direction: column;
+  width: min(720px, calc(100vw - 44px));
+  height: min(460px, calc(100dvh - 120px));
+  min-width: 300px;
+  min-height: 220px;
+  max-width: 100vw;
+  max-height: 100dvh;
+  border: 1px solid #1a0513;
+  border-radius: 12px;
+  background: #300a24;
+  color: #fff;
+  font-family: "Ubuntu Mono", Consolas, monospace;
+  font-weight: 400;
+  letter-spacing: 0;
+  box-shadow: 0 24px 70px rgb(0 0 0 / 65%);
+  overflow: hidden;
+  resize: both;
+}
+
+.ut-window.maximized {
+  inset: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  border-radius: 0;
+  resize: none;
+}
+
+.ut-titlebar {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  min-height: 40px;
+  padding: 0 10px 0 96px;
+  background: #2c2c2c;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+}
+
+.ut-titlebar:active {
+  cursor: grabbing;
+}
+
+.ut-title {
+  flex: 1;
+  overflow: hidden;
+  font: 500 0.88rem Ubuntu, sans-serif;
+  text-align: center;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ut-controls {
+  display: flex;
+  gap: 6px;
+}
+
+.ut-control {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border: 0;
+  border-radius: 50%;
+  background: #4a4a4a;
+  color: #fff;
+  font: 400 1rem/1 sans-serif;
+  cursor: pointer;
+}
+
+.ut-control:hover {
+  background: #666;
+}
+
+.ut-close {
+  background: #e95420;
+}
+
+.ut-close:hover {
+  background: #f0703f;
+}
+
+.ut-screen {
+  flex: 1;
+  min-height: 0;
+  padding: 10px 12px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  font-size: 1.02rem;
+  line-height: 1.4;
+  cursor: text;
+  scrollbar-color: #77516a transparent;
+}
+
+.ut-output {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.ut-output a {
+  color: #8fc1ff;
+}
+
+.ut-line {
+  display: flex;
+  gap: 1ch;
+}
+
+.ut-prompt {
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+.ut-input {
+  flex: 1;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: #fff;
+  font: inherit;
+  caret-color: #fff;
+}
+
+.ut-run {
+  display: none;
+  padding: 2px 12px;
+  border: 0;
+  border-radius: 6px;
+  background: #c7431a;
+  color: #fff;
+  font: inherit;
+}
+
+.ut-user {
+  color: #8ae234;
+  font-weight: 700;
+}
+
+.ut-dir {
+  color: #8fb3e8;
+  font-weight: 700;
+}
+
+.ut-accent {
+  color: #ff8a5c;
+  font-weight: 700;
+}
+
+.ut-error {
+  color: #ff9a9a;
+}
+
+.ut-dim {
+  color: #c9b3c2;
+}
+
+.ut-chips {
+  display: none;
+  flex-shrink: 0;
+  gap: 8px;
+  padding: 8px 10px;
+  border-top: 1px solid #5e2750;
+  overflow-x: auto;
+}
+
+.ut-chip {
+  flex-shrink: 0;
+  min-height: 40px;
+  padding: 6px 14px;
+  border: 1px solid #77516a;
+  border-radius: 999px;
+  background: #421433;
+  color: #fff;
+  font: inherit;
+  cursor: pointer;
+}
+
+@media (width <= 767px), (pointer: coarse) {
+  .ut-chips {
+    display: flex;
+  }
+
+  .ut-run {
+    display: block;
+  }
+
+  .ut-control {
+    width: 34px;
+    height: 34px;
+  }
+}
+
+@media (width <= 767px) {
+  .ut-window {
+    inset: auto 8px 8px;
+    width: auto;
+    height: min(70dvh, 520px);
+    resize: none;
+  }
+
+  .ut-titlebar {
+    padding-left: 14px;
+    cursor: default;
+  }
+
+  .ut-title {
+    text-align: left;
+  }
+
+  /* 16px stops iOS zooming the page when the input is focused */
+  .ut-screen {
+    font-size: 16px;
+  }
+}

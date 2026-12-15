@@ -1,0 +1,352 @@
+/* Content sections added on top of the base design in style.css */
+[hidden] {
+  display: none !important;
+}
+
+:focus-visible {
+  outline: 2px solid var(--neon-blue);
+  outline-offset: 3px;
+}
+
+/* Keeps the badge and floating code snippets inside the card */
+.hero-visual-card {
+  position: relative;
+}
+
+.line-numbers {
+  white-space: pre;
+}
+
+.hero-image-shell img {
+  object-position: 45% 30%;
+}
+
+.hero-terminal-btn,
+.resume-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 12px;
+  padding: 12px 18px;
+  border: 1px solid var(--neon-green);
+  border-radius: 10px;
+  background: rgb(255 255 255 / 4%);
+  color: var(--neon-green);
+  font-size: 0.95rem;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background 0.25s ease;
+}
+
+.hero-terminal-btn:hover,
+.resume-btn:hover {
+  background: rgb(255 255 255 / 10%);
+}
+
+.editor-tabs .tab {
+  border: 0;
+}
+
+.editor-body .code-content {
+  min-width: 0;
+}
+
+.about-bio {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
+  gap: 24px 40px;
+  max-width: 1200px;
+  margin: 40px auto 0;
+  font-size: 1rem;
+  line-height: 1.75;
+}
+
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+  gap: 16px;
+  max-width: 1200px;
+  margin: 40px auto 0;
+}
+
+.service-card,
+.timeline-item,
+.contact-list {
+  border: 1px solid rgb(255 255 255 / 10%);
+  border-radius: 12px;
+  background: var(--bg-secondary);
+}
+
+.service-card {
+  padding: 20px;
+}
+
+.service-icon {
+  color: var(--neon-blue);
+  font-size: 1.6rem;
+}
+
+.service-card h3 {
+  margin: 10px 0 6px;
+  font-size: 1.05rem;
+}
+
+.service-card p,
+.timeline-text,
+.project-desc {
+  color: var(--text-secondary);
+  font-size: 0.92rem;
+  line-height: 1.6;
+}
+
+.skill-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  list-style: none;
+}
+
+.skill-tags .tag-item {
+  padding: 5px 12px;
+  font-size: 0.85rem;
+}
+
+body.vp-desktop .skills-container {
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+
+.resume-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr));
+  gap: 40px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.timeline-heading {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 20px;
+  color: var(--neon-blue);
+  font-size: 1.3rem;
+}
+
+.timeline-item {
+  margin-bottom: 18px;
+  padding: 20px;
+}
+
+.timeline-item h4 {
+  font-size: 1.1rem;
+}
+
+.timeline-org {
+  margin-top: 4px;
+}
+
+.timeline-date {
+  margin: 4px 0 10px;
+  color: var(--neon-green);
+  font-size: 0.85rem;
+}
+
+ul.timeline-text {
+  padding-left: 18px;
+}
+
+ul.timeline-text li + li {
+  margin-top: 10px;
+}
+
+ul.timeline-text strong {
+  color: var(--text-primary);
+}
+
+.cert-list {
+  margin-bottom: 18px;
+  padding-left: 20px;
+  line-height: 1.9;
+}
+
+.project-filters {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 32px;
+}
+
+.filter-btn {
+  min-height: 40px;
+  padding: 8px 18px;
+  border: 1px solid var(--border-color);
+  border-radius: 999px;
+  background: var(--bg-secondary);
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+
+.filter-btn:hover,
+.filter-btn.active {
+  border-color: var(--neon-green);
+  color: var(--neon-green);
+}
+
+.projects-grid {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr));
+}
+
+.project-card {
+  display: flex;
+  flex-direction: column;
+}
+
+.project-media {
+  aspect-ratio: 16 / 9;
+  border-bottom: 1px solid var(--border-color);
+  overflow: hidden;
+}
+
+.project-media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.project-glyph {
+  display: grid;
+  place-items: center;
+  height: 100%;
+  background: linear-gradient(135deg, rgb(0 212 255 / 14%), rgb(189 0 255 / 14%));
+  color: var(--neon-blue);
+  font-size: 4rem;
+}
+
+.project-info {
+  flex: 1;
+  padding: 18px 20px;
+}
+
+.project-kind {
+  color: var(--neon-blue);
+  font-size: 0.8rem;
+}
+
+.project-name {
+  margin: 4px 0 8px;
+  font-size: 1.2rem;
+}
+
+.project-footer {
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+.project-tags {
+  flex-wrap: wrap;
+}
+
+.project-tags .tag-item {
+  font-size: 0.78rem;
+}
+
+.project-link {
+  font-size: 0.85rem;
+}
+
+.contact-list {
+  padding: 8px 20px;
+}
+
+.contact-list > div {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 4px 16px;
+  padding: 12px 0;
+}
+
+.contact-list > div + div {
+  border-top: 1px solid var(--border-color);
+}
+
+.contact-list dt {
+  color: var(--text-secondary);
+}
+
+.contact-list a {
+  color: var(--neon-blue);
+}
+
+.submit-btn:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+.form-response.show.error {
+  color: var(--code-keyword);
+}
+
+.footer-content {
+  flex-wrap: wrap;
+  gap: 8px 24px;
+}
+
+.footer-code,
+.stat-label,
+.terminal-title,
+.scroll-text {
+  color: var(--text-secondary);
+}
+
+.stat-label,
+.footer-code,
+.footer-year {
+  font-size: 0.85rem;
+}
+
+/* `theme ubuntu` in the terminal */
+:root[data-theme="ubuntu"] {
+  --bg-primary: #1d0716;
+  --bg-secondary: #300a24;
+  --bg-tertiary: #421433;
+  --border-color: #5e2750;
+  --neon-green: #ff7847;
+  --neon-blue: #f7a072;
+  --neon-purple: #c061a0;
+  --text-primary: #f7f2f5;
+  --text-secondary: #c9b3c2;
+  --glow-green: 0 0 14px rgb(233 84 32 / 60%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+:root[data-theme="ubuntu"] .sidebar,
+:root[data-theme="ubuntu"] .mobile-topbar {
+  background: #22091a;
+}
+
+:root[data-theme="ubuntu"] .sidebar-link:hover,
+:root[data-theme="ubuntu"] .sidebar-link.active,
+:root[data-theme="ubuntu"] .logo-icon,
+:root[data-theme="ubuntu"] .sidebar-toggle,
+:root[data-theme="ubuntu"] .mobile-topbar-status,
+:root[data-theme="ubuntu"] .tag-item {
+  border-color: rgb(233 84 32 / 45%);
+  background: rgb(233 84 32 / 14%);
+  box-shadow: none;
+}
