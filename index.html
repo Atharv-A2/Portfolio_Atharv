@@ -14,7 +14,7 @@
   <link rel="icon" href="assets/images/snap-avatar.jpg" type="image/jpeg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@700;800;900&amp;family=Ubuntu+Mono:wght@400;700&amp;family=Ubuntu:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Ubuntu+Mono:wght@400;700&amp;family=Ubuntu:wght@500&amp;display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/css/style.css">
   <link rel="stylesheet" href="assets/css/portfolio.css">
   <link rel="stylesheet" href="assets/css/terminal.css">
@@ -81,60 +81,23 @@
 
   <main class="main-content" id="main-content">
   <section id="hero" class="section hero-section">
-    <div class="hero-content">
-      <div class="terminal-window">
-        <div class="terminal-header">
-          <div class="terminal-dots">
-            <span class="dot red"></span>
-            <span class="dot yellow"></span>
-            <span class="dot green"></span>
-          </div>
-          <span class="terminal-title">
-            <iconify-icon icon="mdi:console"></iconify-icon>
-            atharv@ubuntu: ~/portfolio
-          </span>
+    <div class="intro">
+      <div class="intro-text">
+        <p class="intro-prompt"><span>$</span> whoami</p>
+        <h1 class="intro-name">Atharv Agrawal</h1>
+        <p class="intro-role">
+          <span class="sr-only" id="intro-roles">Software Developer, Designer, Photographer, Musician</span>
+          <span aria-hidden="true">&gt; <span id="typing-role"></span><span class="intro-cursor"></span></span>
+        </p>
+        <p class="intro-line">I Build Software &amp; Apps, and blend them with design.</p>
+        <p class="intro-meta"><span>Associate Software Engineer at Incture</span> <span><iconify-icon icon="solar:map-point-bold"></iconify-icon> Bangalore, India</span></p>
+        <div class="intro-actions">
+          <a class="intro-btn intro-btn-main" href="#projects">View my work</a>
+          <a class="intro-btn" href="https://drive.google.com/file/d/1JXozxqJhU3JKWgsUcWjsiibHnKpyeYbe/view?usp=sharing" target="_blank" rel="noopener noreferrer">Résumé</a>
         </div>
-        <div class="terminal-body">
-          <div class="hero-chip">
-            <iconify-icon class="interactive-icon" icon="solar:stars-bold-duotone"></iconify-icon>
-            <span>Bangalore, India</span>
-          </div>
-          <div class="code-line"><span class="prompt">$</span><span class="command">whoami</span></div>
-          <div class="code-line output"><span id="typing-name" class="typing-text"></span><span class="cursor">|</span></div>
-          <div class="code-line"><span class="prompt">$</span><span class="command">cat role.txt</span></div>
-          <div class="code-line output"><span id="typing-role" class="typing-text"></span></div>
-          <div class="code-line"><span class="prompt">$</span><span class="command">echo $PASSION</span></div>
-          <div class="code-line output"><span id="typing-passion" class="typing-text"></span></div>
-          <div class="code-line"><span class="prompt">$</span><span class="command">print $ABOUT</span></div>
-          <div class="code-line output"><span id="typing-about" class="typing-text" data-text="Associate Software Engineer at Incture Technologies, building Android apps with Kotlin, Jetpack Compose and the SAP Mobile SDK. Off the clock, I design, take photos, play guitar and head for the mountains."></span></div>
-          <button type="button" class="hero-terminal-btn" data-terminal-open>
-            <iconify-icon icon="mdi:console"></iconify-icon> Open the interactive terminal
-          </button>
-        </div>
+        <button type="button" class="intro-terminal" data-terminal-open>or try the terminal <span aria-hidden="true">&gt;_</span></button>
       </div>
-      <div class="hero-visual-stack">
-        <div class="hero-visual-card" id="hero-visual">
-          <div class="code-rain" aria-hidden="true">
-            <span>const me = "Atharv Agrawal";</span>
-            <span>git commit -m "ship it"</span>
-            <span>from django.db import models</span>
-            <span>guitar.play("Em7");</span>
-            <span>camera.capture(moment)</span>
-            <span>design.with(purpose);</span>
-          </div>
-          <div class="hero-image-shell">
-            <img src="assets/images/atharv-profile.jpg" alt="Atharv Agrawal" width="900" height="1198">
-          </div>
-          <div class="hero-visual-badge">
-            <iconify-icon icon="solar:programming-bold-duotone"></iconify-icon>
-            <span>Code, design &amp; music</span>
-          </div>
-        </div>
-        <div class="scroll-indicator">
-          <span class="scroll-text">scroll down</span>
-          <iconify-icon class="scroll-icon interactive-icon" icon="solar:round-arrow-down-bold"></iconify-icon>
-        </div>
-      </div>
+      <img class="intro-photo" src="assets/images/atharv-profile.jpg" alt="Atharv Agrawal" width="900" height="1198">
     </div>
   </section>
 

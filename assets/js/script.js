@@ -127,37 +127,39 @@ document.addEventListener("DOMContentLoaded", () => {
   setupContactForm();
 });
 
+// Types each role, pauses, deletes it and moves on to the next.
 function setupTyping() {
-  const items = [
-    { selector: "#typing-name", text: "Atharv Agrawal" },
-    { selector: "#typing-role", text: "Associate Software Engineer @ Incture" },
-    { selector: "#typing-passion", text: "Blending technology and art" },
-    { selector: "#typing-about", text: document.getElementById("typing-about")?.dataset.text ?? "" },
-  ];
+  const element = document.getElementById("typing-role");
+  const roles = document.getElementById("intro-roles")?.textContent.split(", ") ?? [];
+  if (!element || !roles.length) return;
 
   if (shouldReduceMotion()) {
-    items.forEach((item) => {
-      const element = document.querySelector(item.selector);
-      if (element) element.textContent = item.text;
-    });
+    element.textContent = roles.join(" / ");
     return;
   }
 
-  let delay = 300;
-  items.forEach((item) => {
-    const element = document.querySelector(item.selector);
-    if (!element) return;
+  let role = 0;
+  let length = 0;
+  let deleting = false;
 
-    window.setTimeout(() => typeText(element, item.text), delay);
-    delay += item.text.length * 55 + 450;
-  });
-}
+  const step = () => {
+    const text = roles[role];
+    length += deleting ? -1 : 1;
+    element.textContent = text.slice(0, length);
 
-function typeText(element, text, index = 0) {
-  if (index > text.length) return;
+    let delay = deleting ? 35 : 70;
+    if (!deleting && length === text.length) {
+      deleting = true;
+      delay = 1800;
+    } else if (deleting && length === 0) {
+      deleting = false;
+      role = (role + 1) % roles.length;
+      delay = 300;
+    }
+    window.setTimeout(step, delay);
+  };
 
-  element.textContent = text.slice(0, index);
-  window.setTimeout(() => typeText(element, text, index + 1), 55);
+  step();
 }
 
 function setupEditorTabs() {

@@ -114,7 +114,7 @@
 
   const printAbout = () => {
     heading("About me");
-    print(document.getElementById("typing-about")?.dataset.text ?? "");
+    texts(document, ".intro-line, .intro-meta > span").forEach((line) => print(line));
   };
 
   const printSkills = () => {
