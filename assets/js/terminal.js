@@ -50,21 +50,13 @@
     })),
   );
 
-  const certifications = texts(document, "#certifications li");
+  const certifications = Array.from(document.querySelectorAll("#certifications li"), (item) => ({
+    name: text(item),
+    url: item.querySelector("a")?.href,
+  }));
+  const certificationsUrl = byId("certifications-link")?.href;
   const resumeUrl = byId("resume-link")?.href;
   const sections = Array.from(document.querySelectorAll("main section[id]"), (section) => section.id);
-
-  const timeline = (id) =>
-    Array.from(document.querySelectorAll(`#${id} .timeline-item`), (item) =>
-      [
-        `* ${text(item.querySelector("h4"))}`,
-        `  ${text(item.querySelector(".timeline-org"))}`,
-        `  ${text(item.querySelector(".timeline-date"))}`,
-        ...(item.querySelector("li")
-          ? texts(item, "li").map((entry) => `  - ${entry}`)
-          : [`  ${text(item.querySelector(".timeline-text"))}`]),
-      ].join("\n"),
-    ).join("\n\n");
 
   /* ---------- Output helpers ---------- */
 
@@ -93,24 +85,97 @@
     output.append(line);
   };
 
-  const error = (message) => print(span(message, "ut-error"));
+  const error = (message) => print(span("✖ ", "ut-bad"), span(message, "ut-error"));
 
-  const printSkills = () =>
-    skills.forEach((category) =>
-      print(span(`${category.name}/`.padEnd(12), "ut-dir"), category.items.join(", ")),
-    );
+  /* Formatting blocks: heading, "label  value" row, coloured tags, status messages. */
+  const heading = (title, note = "") => {
+    print(span(title, "ut-heading"), note && span(`  ${note}`, "ut-dim"));
+    output.lastChild.classList.add("ut-block");
+  };
 
-  const printContacts = () =>
-    contacts.forEach(({ label, value, url }) =>
-      print(span(label.padEnd(11), "ut-accent"), url ? anchor(value, url) : value),
+  const row = (label, ...value) => {
+    const cell = document.createElement("span");
+    cell.append(...value);
+    print(typeof label === "string" ? span(label, "ut-key") : label, " ", cell);
+    output.lastChild.classList.add("ut-row");
+  };
+
+  const spaced = (nodes) => nodes.flatMap((node, index) => (index ? [" ", node] : [node]));
+  const tagList = (tags, className = "") => spaced(tags.map((tag) => span(tag, `ut-tag ${className}`)));
+  const success = (...parts) => print(span("✔ ", "ut-ok"), ...parts);
+  const hint = (...parts) => {
+    print(span("→ ", "ut-accent"), ...parts);
+    output.lastChild.classList.add("ut-hint");
+  };
+
+  const LINK_LABELS = { code: "GitHub", live: "Live demo", video: "Video", view: "Image" };
+  const linkList = (links) =>
+    spaced(links.map(({ label, url }) => anchor(`${LINK_LABELS[label] ?? label} ↗`, url)));
+
+  const printAbout = () => {
+    heading("About me");
+    texts(document, ".intro-line, .intro-meta > span").forEach((line) => print(line));
+  };
+
+  const printSkills = () => {
+    heading("Skills");
+    skills.forEach(({ name, items }, index) =>
+      row(span(`${name}/`, "ut-dir"), ...tagList(items, `ut-tone-${index % 5}`)),
     );
+  };
+
+  const printContacts = () => {
+    heading("Contact");
+    contacts.forEach(({ label, value, url }) => row(label, url ? anchor(value, url) : value));
+    hint("Or type ", span("goto contact", "ut-cmd"), " to send me a message.");
+  };
+
+  const printTimeline = (title, id) => {
+    heading(title);
+    document.querySelectorAll(`#${id} .timeline-item`).forEach((item) => {
+      print(
+        span("● ", "ut-ok"),
+        span(text(item.querySelector("h4")), "ut-strong"),
+        span(" @ ", "ut-dim"),
+        span(text(item.querySelector(".timeline-org")), "ut-accent"),
+      );
+      output.lastChild.classList.add("ut-block");
+
+      const detail = (...parts) => {
+        print(...parts);
+        output.lastChild.classList.add("ut-indent");
+      };
+      detail(span(text(item.querySelector(".timeline-date")), "ut-date"));
+      const entries = item.querySelectorAll("li");
+      entries.forEach((entry) => {
+        const period = text(entry.querySelector("strong"));
+        detail(span("- ", "ut-dim"), span(period, "ut-date"), text(entry).slice(period.length));
+      });
+      const summary = text(item.querySelector(".timeline-text"));
+      if (!entries.length && summary) detail(summary);
+    });
+  };
+
+  const printCertifications = () => {
+    heading("Certifications");
+    certifications.forEach(({ name, url }) => success(url ? anchor(name, url) : name));
+    if (certificationsUrl) hint(anchor("View certificates on LinkedIn ↗", certificationsUrl));
+  };
+
+  const printProjects = () => {
+    heading("Projects", `${projects.length} total`);
+    projects.forEach(({ slug, kind, links }) =>
+      row(span(slug, "ut-cmd"), span(kind), "  ", ...linkList(links)),
+    );
+    hint("Details: ", span("cat projects/photobomb.md", "ut-cmd"), "  Open: ", span("open photobomb", "ut-cmd"));
+  };
 
   const printProject = (project) => {
-    print(span(`# ${project.name}`, "ut-accent"), ` (${project.kind})`);
+    heading(project.name, project.kind);
     print(project.description);
-    print(span("Tags: ", "ut-dim"), project.tags.join(", "));
-    project.links.forEach(({ label, url }) => print(span(`${label}: `, "ut-dim"), anchor(url, url)));
-    if (!project.links.length) print(span("No public link yet.", "ut-dim"));
+    row("Stack", ...tagList(project.tags, "ut-tone-1"));
+    project.links.forEach(({ label, url }) => row(LINK_LABELS[label] ?? label, anchor(url, url)));
+    if (!project.links.length) row("Link", span("Not public yet", "ut-dim"));
   };
 
   /* ---------- Virtual file system: Map = directory, function = file ---------- */
@@ -120,12 +185,12 @@
       "projects",
       new Map(projects.map((project) => [`${project.slug}.md`, () => printProject(project)])),
     ],
-    ["about.txt", () => print(texts(document, "#about-bio p").join("\n\n"))],
-    ["certifications.txt", () => print(certifications.join("\n"))],
+    ["about.txt", printAbout],
+    ["certifications.txt", printCertifications],
     ["contact.txt", printContacts],
-    ["education.txt", () => print(timeline("education"))],
-    ["experience.txt", () => print(timeline("experience"))],
-    ["resume.pdf", () => print("resume.pdf is a PDF. Try ", span("resume", "ut-accent"), " to open it.")],
+    ["education.txt", () => printTimeline("Education", "education")],
+    ["experience.txt", () => printTimeline("Experience", "experience")],
+    ["resume.pdf", () => hint("That's a PDF. Type ", span("resume", "ut-cmd"), " to open it.")],
     ["skills.txt", printSkills],
   ]);
   const root = new Map([["home", new Map([["atharv", home]])]]);
@@ -152,13 +217,16 @@
   const displayPath = (path) =>
     path === HOME || path.startsWith(`${HOME}/`) ? `~${path.slice(HOME.length)}` : path;
 
+  const FILE_COLORS = { md: "ut-file-md", txt: "ut-file-txt", pdf: "ut-file-pdf" };
   const entryName = (name, node) =>
-    node instanceof Map ? span(`${name}/`, "ut-dir") : span(name);
+    node instanceof Map
+      ? span(`${name}/`, "ut-dir")
+      : span(name, FILE_COLORS[name.split(".").pop()]);
 
   /* ---------- Actions ---------- */
 
   const openUrl = (label, url) => {
-    print("Opening ", anchor(label, url), " ...");
+    success("Opening ", anchor(label, url), " in a new tab");
     window.open(url, "_blank", "noopener,noreferrer");
   };
 
@@ -235,26 +303,44 @@
     const entries = Array.from(node);
     entries.forEach(([name, child], index) => {
       const last = index === entries.length - 1;
-      print(`${indent}${last ? "└── " : "├── "}`, entryName(name, child));
+      print(span(`${indent}${last ? "└── " : "├── "}`, "ut-dim"), entryName(name, child));
       if (child instanceof Map) printTree(child, `${indent}${last ? "    " : "│   "}`);
     });
   };
 
+  const HELP_GROUPS = [
+    ["About me", ["about", "projects", "skills", "experience", "education", "certifications", "contact", "resume"]],
+    ["Get around", ["open", "goto", "theme"]],
+    ["Files", ["ls", "cd", "cat", "tree", "pwd"]],
+    ["Shell", ["help", "whoami", "date", "echo", "history", "clear", "exit"]],
+    ["Fun", ["neofetch", "play", "pacman", "sudo"]],
+  ];
+
   command("help", "help", "show this list", () => {
-    commands.forEach(({ usage, summary }) => {
-      if (summary) print(span(usage.padEnd(20), "ut-accent"), summary);
+    HELP_GROUPS.forEach(([title, names]) => {
+      heading(title);
+      names.forEach((name) => {
+        const { usage, summary } = commands.get(name);
+        const label = span(name, "ut-cmd");
+        label.append(span(usage.slice(name.length), "ut-arg"));
+        row(label, summary);
+      });
     });
-    print(span("Tab completes, Up/Down browse history, Ctrl+L clears, Esc minimizes.", "ut-dim"));
+    hint(
+      ...spaced([
+        span("Tab", "ut-kbd"), "complete ",
+        span("↑ ↓", "ut-kbd"), "history ",
+        span("Ctrl+L", "ut-kbd"), "clear ",
+        span("Esc", "ut-kbd"), "minimize",
+      ]),
+    );
   });
-  command("about", "about", "who I am", () => home.get("about.txt")());
-  command("projects", "projects", "list my projects", () => {
-    projects.forEach((project) => print(span(project.slug.padEnd(18), "ut-dir"), project.kind));
-    print(span("Use: open <name>, or cat projects/<name>.md", "ut-dim"));
-  });
+  command("about", "about", "who I am", printAbout);
+  command("projects", "projects", "list my projects", printProjects);
   command("skills", "skills", "what I work with", printSkills);
-  command("experience", "experience", "where I've worked", () => home.get("experience.txt")());
-  command("education", "education", "where I've studied", () => home.get("education.txt")());
-  command("certifications", "certifications", "courses I've passed", () => home.get("certifications.txt")());
+  command("experience", "experience", "where I've worked", () => printTimeline("Experience", "experience"));
+  command("education", "education", "where I've studied", () => printTimeline("Education", "education"));
+  command("certifications", "certifications", "courses I've passed", printCertifications);
   command("contact", "contact", "how to reach me", printContacts);
   command("resume", "resume", "open my résumé", () => openUrl("résumé", resumeUrl));
   command(
@@ -284,7 +370,7 @@
     ([id]) => {
       if (!sections.includes(id)) return error(`usage: goto <${sections.join("|")}>`);
       goTo(id);
-      return print(`Scrolled to ${id}.`);
+      return success("Scrolled to ", span(id, "ut-accent"));
     },
     () => sections,
   );
@@ -335,12 +421,12 @@
     print(span(".", "ut-dir"));
     printTree(getNode(cwd));
   });
-  command("pwd", "pwd", "print current directory", () => print(cwd));
-  command("whoami", "whoami", "print the user", () => print("atharv"));
-  command("date", "date", "print date and time", () => print(new Date().toString()));
+  command("pwd", "pwd", "print current directory", () => print(span(cwd, "ut-dir")));
+  command("whoami", "whoami", "print the user", () => print(span("Atharv Agrawal", "ut-user")));
+  command("date", "date", "print date and time", () => print(span(new Date().toString(), "ut-date")));
   command("echo", "echo <text>", "print text", (args) => print(args.join(" ")));
   command("history", "history", "list past commands", () =>
-    history.forEach((entry, index) => print(`${String(index + 1).padStart(4)}  ${entry}`)),
+    history.forEach((entry, index) => print(span(`${String(index + 1).padStart(4)}  `, "ut-dim"), entry)),
   );
   command("neofetch", "neofetch", "system information", () => {
     const logo = [
@@ -355,7 +441,7 @@
       ["", "atharv@ubuntu"],
       ["OS: ", "Portfolio 24.04 LTS"],
       ["Host: ", "Bangalore, India"],
-      ["Work: ", "Associate Software Engineer @ Incture"],
+      ["Work: ", "Associate Software Engineer @ Incture Technologies"],
       ["Projects: ", String(projects.length)],
       ["Hobbies: ", "guitar, photography, mountains"],
     ];
@@ -366,6 +452,8 @@
         span(info[index][1], index ? "" : "ut-user"),
       ),
     );
+    const palette = Array.from({ length: 7 }, (_, index) => span("   ", `ut-swatch-${index}`));
+    print(" ".repeat(15), ...palette);
   });
   command(
     "theme",
@@ -374,7 +462,7 @@
     ([name]) => {
       if (name !== "ubuntu" && name !== "matrix") return error("usage: theme <ubuntu|matrix>");
       setTheme(name);
-      return print(`Theme set to ${name}.`);
+      return success("Theme set to ", span(name, "ut-accent"));
     },
     () => ["ubuntu", "matrix"],
   );
@@ -384,7 +472,7 @@
     "strum a chord (sound on)",
     ([what]) => {
       if (what !== "guitar") return error("usage: play guitar");
-      return strum() ? print("♪ G major ♪") : error("play: this browser has no audio support");
+      return strum() ? print(span("♪ ♫ ", "ut-ok"), span("G major", "ut-strong"), span(" ♫ ♪", "ut-ok")) : error("play: this browser has no audio support");
     },
     () => ["guitar"],
   );
@@ -397,7 +485,7 @@
       if (args.join(" ") !== "hire-atharv") {
         return error("visitor is not in the sudoers file. (Try: sudo hire-atharv)");
       }
-      print(span("Permission granted. ", "ut-user"), "Taking you to the contact form...");
+      success(span("Permission granted. ", "ut-strong"), "Taking you to the contact form...");
       return goTo("contact");
     },
     () => ["hire-atharv"],
@@ -426,6 +514,20 @@
 
   const promptParts = () => [span("atharv@ubuntu", "ut-user"), ":", span(displayPath(cwd), "ut-dir"), "$"];
 
+  /* Repeats the typed line: known commands in green, unknown in red, flags and quotes in colour. */
+  const echoLine = (raw, suffix = "") => {
+    const [, space, name, rest] = raw.match(/^(\s*)(\S*)([\s\S]*)$/);
+    const words = rest.split(/("[^"]*"|'[^']*'|\s+)/).filter(Boolean);
+    print(
+      ...promptParts(),
+      ` ${space}`,
+      span(name, commands.has(name.toLowerCase()) ? "ut-cmd" : "ut-bad"),
+      ...words.map((word) => (/^["'-]/.test(word) ? span(word, "ut-arg") : word)),
+      suffix,
+    );
+    output.lastChild.classList.add("ut-echo");
+  };
+
   const refreshPrompt = () => {
     promptLabel.replaceChildren(...promptParts());
     byId("ut-title").textContent = `atharv@ubuntu: ${displayPath(cwd)}`;
@@ -437,7 +539,8 @@
 
   const execute = (raw) => {
     const line = raw.trim();
-    print(...promptParts(), ` ${raw}`);
+    echoLine(raw);
+    const echo = output.lastChild;
 
     if (line) {
       if (history.at(-1) !== line) history.push(line);
@@ -455,9 +558,9 @@
           .sort((a, b) => a[1] - b[1]);
         error(`${typed}: command not found`);
         if (closest[1] <= 2 && closest[1] < name.length) {
-          print("Did you mean ", span(closest[0], "ut-accent"), "?");
+          hint("Did you mean ", span(closest[0], "ut-cmd"), "?");
         } else {
-          print("Type ", span("help", "ut-accent"), " to see what you can do.");
+          hint("Type ", span("help", "ut-cmd"), " to see what you can do.");
         }
       }
     }
@@ -465,6 +568,11 @@
     historyIndex = history.length;
     refreshPrompt();
     scrollToEnd();
+    // Output taller than the window: show it from its first line. Typing scrolls back down.
+    if (echo.isConnected) {
+      const hidden = screen.getBoundingClientRect().top - echo.getBoundingClientRect().top;
+      if (hidden > 0) screen.scrollTop -= hidden + 8;
+    }
   };
 
   const completeInput = () => {
@@ -490,8 +598,8 @@
     if (shared.length > partial.length) {
       input.value = value.slice(0, start) + shared;
     } else {
-      print(...promptParts(), ` ${value}`);
-      print(matches.join("   "));
+      echoLine(value);
+      print(...matches.flatMap((match) => [span(match, match.endsWith("/") ? "ut-dir" : "ut-cmd"), "   "]));
       scrollToEnd();
     }
   };
@@ -505,6 +613,7 @@
 
   input.addEventListener("keydown", (event) => {
     if (event.isComposing) return;
+    if (!event.ctrlKey && !event.altKey && !event.metaKey && event.key !== "Shift") scrollToEnd();
 
     // On an empty line Tab keeps its normal job, so keyboard users can leave the terminal.
     if (event.key === "Tab" && !event.shiftKey && input.value) {
@@ -525,7 +634,7 @@
       !window.getSelection().toString()
     ) {
       event.preventDefault();
-      print(...promptParts(), ` ${input.value}^C`);
+      echoLine(input.value, span("^C", "ut-dim"));
       input.value = "";
       historyIndex = history.length;
       scrollToEnd();
@@ -537,9 +646,11 @@
   const isNarrow = () => window.matchMedia("(width <= 767px)").matches;
 
   const welcome = () => {
-    print("Welcome to Atharv's portfolio terminal!");
-    print("Type ", span("help", "ut-accent"), " to see the commands, or try ", span("neofetch", "ut-accent"), ".");
-    print();
+    heading("Welcome to Atharv's terminal", "Getting to know about me!");
+    hint(
+      "Try ",
+      ...["help", "projects", "skills", "neofetch"].flatMap((name, index) => [index ? "  " : "", span(name, "ut-cmd")]),
+    );
   };
 
   function openTerminal() {

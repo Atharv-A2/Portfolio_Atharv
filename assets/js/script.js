@@ -17,7 +17,7 @@ const TIER_FX = {
   laptop: { matrix: true, particles: true, particleCount: 30, matrixFps: 16, particleLinks: true },
   tablet: { matrix: true, particles: true, particleCount: 18, matrixFps: 15, particleLinks: true },
   mobile: { matrix: true, particles: true, particleCount: 12, matrixFps: 12, particleLinks: false },
-  compact: { matrix: false, particles: true, particleCount: 8, matrixFps: 0, particleLinks: false },
+  compact: { matrix: true, particles: true, particleCount: 8, matrixFps: 12, particleLinks: false },
 };
 
 const canvasRuntimes = {
@@ -43,10 +43,7 @@ function applyViewportTier(tier) {
 function detectFxMode() {
   if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return "minimal";
   const tier = FX.viewportTier || detectViewportTier();
-  if (tier === "compact") return "minimal";
-  if (tier === "mobile") return "lite";
-  if (tier === "tablet" || tier === "laptop") return "lite";
-  return "full";
+  return tier === "desktop" ? "full" : "lite";
 }
 
 function applyTierSettings(tier) {
@@ -125,40 +122,44 @@ document.addEventListener("DOMContentLoaded", () => {
   setupRevealAnimations();
   setupCounters();
   setupProjectFilters();
+  setupGallery();
   setupCursor();
   setupContactForm();
 });
 
+// Types each role, pauses, deletes it and moves on to the next.
 function setupTyping() {
-  const items = [
-    { selector: "#typing-name", text: "Atharv Agrawal" },
-    { selector: "#typing-role", text: "Associate Software Engineer @ Incture" },
-    { selector: "#typing-passion", text: "Blending technology and art" },
-  ];
+  const element = document.getElementById("typing-role");
+  const roles = document.getElementById("intro-roles")?.textContent.split(", ") ?? [];
+  if (!element || !roles.length) return;
 
   if (shouldReduceMotion()) {
-    items.forEach((item) => {
-      const element = document.querySelector(item.selector);
-      if (element) element.textContent = item.text;
-    });
+    element.textContent = roles.join(" / ");
     return;
   }
 
-  let delay = 300;
-  items.forEach((item) => {
-    const element = document.querySelector(item.selector);
-    if (!element) return;
+  let role = 0;
+  let length = 0;
+  let deleting = false;
 
-    window.setTimeout(() => typeText(element, item.text), delay);
-    delay += item.text.length * 55 + 450;
-  });
-}
+  const step = () => {
+    const text = roles[role];
+    length += deleting ? -1 : 1;
+    element.textContent = text.slice(0, length);
 
-function typeText(element, text, index = 0) {
-  if (index > text.length) return;
+    let delay = deleting ? 35 : 70;
+    if (!deleting && length === text.length) {
+      deleting = true;
+      delay = 1800;
+    } else if (deleting && length === 0) {
+      deleting = false;
+      role = (role + 1) % roles.length;
+      delay = 300;
+    }
+    window.setTimeout(step, delay);
+  };
 
-  element.textContent = text.slice(0, index);
-  window.setTimeout(() => typeText(element, text, index + 1), 55);
+  step();
 }
 
 function setupEditorTabs() {
@@ -183,6 +184,147 @@ function setupEditorTabs() {
 
   tabs.forEach((tab) => tab.addEventListener("click", () => showPanel(tab)));
   if (tabs.length) showPanel(tabs[0]);
+}
+
+function setupGallery() {
+  const gallery = document.getElementById("gallery");
+  const track = document.getElementById("gallery-track");
+  const progress = document.getElementById("gallery-progress");
+  const lightbox = document.getElementById("lightbox");
+  if (!gallery || !track || !progress || !lightbox) return;
+
+  const slides = Array.from(track.querySelectorAll(".gallery-slide"));
+  const openers = slides.map((slide) => slide.querySelector(".gallery-open"));
+  const fullImage = document.getElementById("lightbox-image");
+  const caption = document.getElementById("lightbox-caption");
+  const visibleDepth = 3; // the outermost pair is transparent, so photos load before they appear
+  let current = 0;
+
+  if (slides.length < 2) {
+    [progress, document.getElementById("lightbox-prev"), document.getElementById("lightbox-next")].forEach(
+      (element) => {
+        element.hidden = true;
+      },
+    );
+  }
+
+  // Place every photo by its distance from the current one, going the short way round the loop.
+  const show = (index) => {
+    const total = slides.length;
+    const focusWasInside = track.contains(document.activeElement);
+    current = (index + total) % total;
+
+    slides.forEach((slide, position) => {
+      let offset = (position - current + total) % total;
+      if (offset > total / 2) offset -= total;
+      const depth = Math.abs(offset);
+      slide.style.setProperty("--offset", offset);
+      slide.style.setProperty("--depth", depth);
+      slide.hidden = depth > visibleDepth;
+      slide.classList.toggle("active", depth === 0);
+      openers[position].tabIndex = depth === 0 ? 0 : -1;
+    });
+
+    if (focusWasInside) openers[current].focus({ preventScroll: true });
+
+    // Give the new photo its full time on screen. Rewind only to the start of this round:
+    // going back to an earlier round would fire animationiteration again and skip a photo.
+    progress.getAnimations().forEach((animation) => {
+      const { currentIteration, duration } = animation.effect.getComputedTiming();
+      animation.currentTime = (currentIteration ?? 0) * duration;
+    });
+  };
+
+  const showFull = (index) => {
+    show(index);
+    const shown = current;
+    const image = openers[shown].querySelector("img");
+    fullImage.src = image.src;
+    if (image.dataset.full) {
+      // Show the small copy at once, then swap in the sharp one when it arrives.
+      const large = new Image();
+      large.addEventListener("load", () => {
+        if (current === shown) fullImage.src = large.src;
+      });
+      large.src = image.dataset.full;
+    }
+    fullImage.alt = image.alt;
+    caption.textContent = slides[shown].querySelector(".gallery-caption")?.textContent ?? "";
+  };
+
+  // Arrow keys and swipes work on both the carousel and the full-screen viewer.
+  const addGestures = (element, move) => {
+    let startX = null;
+    let swiped = false;
+
+    element.addEventListener("keydown", (event) => {
+      if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
+      event.preventDefault();
+      move(current + (event.key === "ArrowRight" ? 1 : -1));
+    });
+    element.addEventListener("dragstart", (event) => event.preventDefault());
+    element.addEventListener("pointerdown", (event) => {
+      startX = event.clientX;
+      swiped = false;
+    });
+    window.addEventListener("pointercancel", () => {
+      startX = null;
+    });
+    window.addEventListener("pointerup", (event) => {
+      if (startX === null) return;
+      const distance = event.clientX - startX;
+      startX = null;
+      if (Math.abs(distance) < 40) return;
+      swiped = true;
+      move(current + (distance < 0 ? 1 : -1));
+    });
+    // A swipe must not also count as a click on the photo underneath.
+    element.addEventListener(
+      "click",
+      (event) => {
+        if (!swiped) return;
+        swiped = false;
+        event.stopPropagation();
+      },
+      true,
+    );
+  };
+
+  addGestures(track, show);
+  addGestures(lightbox, showFull);
+
+  openers.forEach((opener, index) => {
+    const image = opener.querySelector("img");
+    slides[index].style.setProperty("--ratio", image.getAttribute("width") / image.getAttribute("height"));
+    opener.addEventListener("click", () => {
+      if (index !== current) {
+        show(index);
+        return;
+      }
+      showFull(index);
+      lightbox.showModal();
+      gallery.classList.add("viewing");
+    });
+  });
+
+  document.getElementById("lightbox-prev").addEventListener("click", () => showFull(current - 1));
+  document.getElementById("lightbox-next").addEventListener("click", () => showFull(current + 1));
+  document.getElementById("lightbox-close").addEventListener("click", () => lightbox.close());
+  lightbox.addEventListener("close", () => gallery.classList.remove("viewing"));
+
+  // A click on the dark area around the photo closes the viewer.
+  lightbox.addEventListener("click", (event) => {
+    if (event.target === lightbox) lightbox.close();
+  });
+
+  // The progress line is the timer: each time it fills up, the next photo comes in.
+  // CSS pauses it on hover, on keyboard focus, off screen and while the viewer is open.
+  progress.addEventListener("animationiteration", () => show(current + 1));
+  new IntersectionObserver(([entry]) => gallery.classList.toggle("in-view", entry.isIntersecting), {
+    threshold: 0.3,
+  }).observe(gallery);
+
+  show(0);
 }
 
 function setupProjectFilters() {
@@ -217,6 +359,10 @@ function setupMatrixCanvas() {
   let lastFrame = 0;
 
   const resize = () => {
+    // A phone address bar sliding in or out only changes the height a little.
+    // Resizing clears the canvas, so skip it and keep the letters falling.
+    if (columns && canvas.width === window.innerWidth && Math.abs(canvas.height - window.innerHeight) < 150) return;
+
     canvas.width = window.innerWidth;
     canvas.height = window.innerHeight;
     columns = Math.floor(canvas.width / fontSize);
@@ -446,7 +592,7 @@ function setupNavigation() {
   const links = Array.from(document.querySelectorAll(".sidebar-link"));
   const toggle = document.getElementById("sidebar-toggle");
   const overlay = document.getElementById("sidebar-overlay");
-  const sectionIds = ["hero", "about", "skills", "resume", "projects", "contact"];
+  const sectionIds = ["hero", "about", "skills", "resume", "projects", "photography", "contact"];
   const sections = sectionIds
     .map((id) => document.getElementById(id))
     .filter(Boolean);
@@ -494,7 +640,7 @@ function setupNavigation() {
 
 function setupRevealAnimations() {
   const elements = document.querySelectorAll(
-    ".section-header, .terminal-window, .about-stats, .about-bio, .service-card, .skill-category, .timeline-item, .project-card, .contact-terminal, .contact-info",
+    ".section-header, .terminal-window, .about-stats, .about-bio, .service-card, .skill-category, .timeline-item, .project-card, .gallery, .contact-terminal, .contact-info",
   );
 
   elements.forEach((element) => element.classList.add("reveal"));
