@@ -60,6 +60,7 @@
         <li><a href="#skills" class="sidebar-link" data-tooltip="Skills"><iconify-icon icon="solar:cpu-bold"></iconify-icon><span>Skills</span></a></li>
         <li><a href="#resume" class="sidebar-link" data-tooltip="Resume"><iconify-icon icon="solar:document-text-bold"></iconify-icon><span>Resume</span></a></li>
         <li><a href="#projects" class="sidebar-link" data-tooltip="Projects"><iconify-icon icon="solar:case-round-bold"></iconify-icon><span>Projects</span></a></li>
+        <li><a href="#photography" class="sidebar-link" data-tooltip="Photography"><iconify-icon icon="solar:camera-bold"></iconify-icon><span>Photography</span></a></li>
         <li><a href="#contact" class="sidebar-link" data-tooltip="Contact"><iconify-icon icon="solar:chat-round-dots-bold"></iconify-icon><span>Contact</span></a></li>
       </ul>
     </nav>
@@ -104,6 +105,8 @@
           <div class="code-line output"><span id="typing-role" class="typing-text"></span></div>
           <div class="code-line"><span class="prompt">$</span><span class="command">echo $PASSION</span></div>
           <div class="code-line output"><span id="typing-passion" class="typing-text"></span></div>
+          <div class="code-line"><span class="prompt">$</span><span class="command">print $ABOUT</span></div>
+          <div class="code-line output"><span id="typing-about" class="typing-text" data-text="Associate Software Engineer at Incture Technologies, building Android apps with Kotlin, Jetpack Compose and the SAP Mobile SDK. Off the clock, I design, take photos, play guitar and head for the mountains."></span></div>
           <button type="button" class="hero-terminal-btn" data-terminal-open>
             <iconify-icon icon="mdi:console"></iconify-icon> Open the interactive terminal
           </button>
@@ -177,14 +180,38 @@
         </div>
       </div>
       <div class="about-stats">
-        <div class="stat-card"><div class="stat-icon interactive-icon"><iconify-icon icon="mdi:github"></iconify-icon></div><div class="stat-number" data-target="22" data-suffix="">0</div><div class="stat-label">public repos</div></div>
-        <div class="stat-card"><div class="stat-icon interactive-icon"><iconify-icon icon="solar:case-round-bold"></iconify-icon></div><div class="stat-number" data-target="14" data-suffix="">0</div><div class="stat-label">projects shown here</div></div>
-        <div class="stat-card"><div class="stat-icon interactive-icon"><iconify-icon icon="solar:users-group-rounded-bold"></iconify-icon></div><div class="stat-number" data-target="500" data-suffix="+">0</div><div class="stat-label">users reached by client sites</div></div>
-        <div class="stat-card"><div class="stat-icon interactive-icon"><iconify-icon icon="solar:medal-star-bold"></iconify-icon></div><div class="stat-number" data-target="1" data-suffix="+">0</div><div class="stat-label">year at Incture</div></div>
+        <a href="https://github.com/Atharv-A2?tab=repositories" class="stat-card">
+            <div class="stat-icon interactive-icon">
+                <iconify-icon icon="mdi:github"></iconify-icon>
+            </div>
+            <div class="stat-number" data-target="22" data-suffix="">0</div>
+            <div class="stat-label">public repos</div>
+        </a>
+
+        <a href="#projects" class="stat-card">
+            <div class="stat-icon interactive-icon">
+                <iconify-icon icon="solar:case-round-bold"></iconify-icon>
+            </div>
+            <div class="stat-number" data-target="13" data-suffix="">0</div>
+            <div class="stat-label">projects shown here</div>
+        </a>
+
+        <a href="#resume" class="stat-card">
+            <div class="stat-icon interactive-icon">
+                <iconify-icon icon="solar:users-group-rounded-bold"></iconify-icon>
+            </div>
+            <div class="stat-number" data-target="500" data-suffix="+">0</div>
+            <div class="stat-label">users reached by client sites</div>
+        </a>
+
+        <a href="#resume" class="stat-card">
+            <div class="stat-icon interactive-icon">
+                <iconify-icon icon="solar:medal-star-bold"></iconify-icon>
+            </div>
+            <div class="stat-number" data-target="1" data-suffix="+">0</div>
+            <div class="stat-label">year at Incture</div>
+        </a>
       </div>
-    </div>
-    <div class="about-bio" id="about-bio">
-      <p>Associate Software Engineer at Incture Technologies, building Android apps with Kotlin, Jetpack Compose and the SAP Mobile SDK. Off the clock, I design, take photos, play guitar and head for the mountains.</p>
     </div>
     <div class="services-grid">
       <article class="service-card">
@@ -407,7 +434,6 @@
       <button type="button" class="filter-btn" aria-pressed="false" data-filter="web">Web &amp; Apps</button>
       <button type="button" class="filter-btn" aria-pressed="false" data-filter="hobby">Hobby Projects</button>
       <button type="button" class="filter-btn" aria-pressed="false" data-filter="design">Graphic Designs</button>
-      <button type="button" class="filter-btn" aria-pressed="false" data-filter="photo">Photographs</button>
     </div>
     <div class="projects-grid">
       <article class="project-card" data-slug="photobomb" data-category="web">
@@ -540,16 +566,27 @@
         </div>
         <div class="project-footer"><div class="project-tags"><span class="tag-item">Graphic design</span></div><div class="project-links"><a href="assets/images/project-9.jpg" target="_blank" rel="noopener noreferrer" class="project-link" data-kind="view" aria-label="View: Wall Posters"><iconify-icon icon="solar:eye-bold"></iconify-icon> View</a></div></div>
       </article>
-      <article class="project-card" data-slug="scenery" data-category="photo">
-        <div class="project-header"><div class="project-dots"><span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span></div><span class="project-file">~/projects/scenery</span></div>
-        <div class="project-media"><img src="assets/images/project-8.jpg" alt="Scenery Projection preview" loading="lazy"></div>
-        <div class="project-info">
-          <p class="project-kind">Photography</p>
-          <h3 class="project-name">Scenery Projection</h3>
-          <p class="project-desc">Scenery through my lens.</p>
-        </div>
-        <div class="project-footer"><div class="project-tags"><span class="tag-item">Photography</span></div><div class="project-links"><a href="assets/images/project-8.jpg" target="_blank" rel="noopener noreferrer" class="project-link" data-kind="view" aria-label="View: Scenery Projection"><iconify-icon icon="solar:eye-bold"></iconify-icon> View</a></div></div>
-      </article>
+    </div>
+  </section>
+
+  <section id="photography" class="section photography-section">
+    <div class="section-header">
+      <span class="comment"><iconify-icon icon="solar:camera-bold"></iconify-icon> through my lens</span>
+      <h2 class="glitch" data-text="Photography()">Photography()</h2>
+    </div>
+    <div class="gallery" id="gallery">
+      <!-- One <li> per photo. Keep width and height equal to the file's real size. -->
+      <ul class="gallery-track" id="gallery-track">
+        <li class="gallery-slide">
+          <button type="button" class="gallery-open"><img src="assets/images/project-8.jpg" alt="Collage of sunsets, a palm-lined path and a stream" width="905" height="679" loading="lazy"></button>
+          <p class="gallery-caption">Scenery Projection</p>
+        </li>
+      </ul>
+      <div class="gallery-controls" id="gallery-controls">
+        <button type="button" class="gallery-btn" id="gallery-prev" aria-label="Previous photo">&#8249;</button>
+        <span class="gallery-count" id="gallery-count" role="status"></span>
+        <button type="button" class="gallery-btn" id="gallery-next" aria-label="Next photo">&#8250;</button>
+      </div>
     </div>
   </section>
 
@@ -600,7 +637,6 @@
 
   <footer class="footer">
     <div class="footer-content">
-      <span class="footer-code"><iconify-icon icon="solar:shield-check-bold"></iconify-icon> Interface design by Atharv Agrawal</span>
       <span class="footer-year">&copy; 2026 | <span class="neon-text">Atharv Agrawal</span></span>
     </div>
   </footer>
@@ -637,6 +673,16 @@
       <button type="button" class="ut-chip" data-command="clear">clear</button>
     </div>
   </div>
+
+  <dialog class="lightbox" id="lightbox" aria-label="Photo viewer">
+    <button type="button" class="gallery-btn lightbox-close" id="lightbox-close" aria-label="Close photo">&#215;</button>
+    <button type="button" class="gallery-btn" id="lightbox-prev" aria-label="Previous photo">&#8249;</button>
+    <figure class="lightbox-figure">
+      <img id="lightbox-image" src="assets/images/project-8.jpg" alt="" loading="lazy">
+      <figcaption id="lightbox-caption"></figcaption>
+    </figure>
+    <button type="button" class="gallery-btn" id="lightbox-next" aria-label="Next photo">&#8250;</button>
+  </dialog>
 
   <div class="custom-cursor"></div>
   <div class="cursor-follower"></div>

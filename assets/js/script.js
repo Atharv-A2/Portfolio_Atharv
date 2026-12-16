@@ -17,7 +17,7 @@ const TIER_FX = {
   laptop: { matrix: true, particles: true, particleCount: 30, matrixFps: 16, particleLinks: true },
   tablet: { matrix: true, particles: true, particleCount: 18, matrixFps: 15, particleLinks: true },
   mobile: { matrix: true, particles: true, particleCount: 12, matrixFps: 12, particleLinks: false },
-  compact: { matrix: false, particles: true, particleCount: 8, matrixFps: 0, particleLinks: false },
+  compact: { matrix: true, particles: true, particleCount: 8, matrixFps: 12, particleLinks: false },
 };
 
 const canvasRuntimes = {
@@ -43,10 +43,7 @@ function applyViewportTier(tier) {
 function detectFxMode() {
   if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return "minimal";
   const tier = FX.viewportTier || detectViewportTier();
-  if (tier === "compact") return "minimal";
-  if (tier === "mobile") return "lite";
-  if (tier === "tablet" || tier === "laptop") return "lite";
-  return "full";
+  return tier === "desktop" ? "full" : "lite";
 }
 
 function applyTierSettings(tier) {
@@ -125,6 +122,7 @@ document.addEventListener("DOMContentLoaded", () => {
   setupRevealAnimations();
   setupCounters();
   setupProjectFilters();
+  setupGallery();
   setupCursor();
   setupContactForm();
 });
@@ -134,6 +132,7 @@ function setupTyping() {
     { selector: "#typing-name", text: "Atharv Agrawal" },
     { selector: "#typing-role", text: "Associate Software Engineer @ Incture" },
     { selector: "#typing-passion", text: "Blending technology and art" },
+    { selector: "#typing-about", text: document.getElementById("typing-about")?.dataset.text ?? "" },
   ];
 
   if (shouldReduceMotion()) {
@@ -185,6 +184,89 @@ function setupEditorTabs() {
   if (tabs.length) showPanel(tabs[0]);
 }
 
+function setupGallery() {
+  const track = document.getElementById("gallery-track");
+  const count = document.getElementById("gallery-count");
+  const lightbox = document.getElementById("lightbox");
+  if (!track || !count || !lightbox) return;
+
+  const slides = Array.from(track.querySelectorAll(".gallery-slide"));
+  const fullImage = document.getElementById("lightbox-image");
+  const caption = document.getElementById("lightbox-caption");
+  let current = 0;
+
+  // With a single photo there is nothing to page through.
+  if (slides.length < 2) {
+    ["gallery-controls", "lightbox-prev", "lightbox-next"].forEach((id) => {
+      document.getElementById(id).hidden = true;
+    });
+  }
+
+  const markCurrent = (index) => {
+    current = index;
+    slides.forEach((slide, position) => slide.classList.toggle("active", position === index));
+    count.textContent = `${index + 1} / ${slides.length}`;
+  };
+
+  const showSlide = (index, behavior = shouldReduceMotion() ? "instant" : "smooth") => {
+    const next = (index + slides.length) % slides.length;
+    const slide = slides[next];
+    track.scrollTo({ left: slide.offsetLeft - (track.clientWidth - slide.offsetWidth) / 2, behavior });
+    return next;
+  };
+
+  // Swipes, arrows and buttons all end up here: the slide nearest the middle is current.
+  const syncToScroll = () => {
+    const middle = track.scrollLeft + track.clientWidth / 2;
+    const distances = slides.map((slide) => Math.abs(slide.offsetLeft + slide.offsetWidth / 2 - middle));
+    const nearest = distances.indexOf(Math.min(...distances));
+    if (nearest !== current) markCurrent(nearest);
+  };
+
+  const showFull = (index) => {
+    const next = showSlide(index, "instant");
+    const image = slides[next].querySelector("img");
+    markCurrent(next);
+    fullImage.src = image.dataset.full || image.src;
+    fullImage.alt = image.alt;
+    caption.textContent = slides[next].querySelector(".gallery-caption")?.textContent ?? "";
+  };
+
+  const onArrows = (element, move) =>
+    element.addEventListener("keydown", (event) => {
+      if (slides.length < 2 || (event.key !== "ArrowLeft" && event.key !== "ArrowRight")) return;
+      event.preventDefault();
+      move(current + (event.key === "ArrowRight" ? 1 : -1));
+    });
+
+  const onClick = (id, action) => document.getElementById(id).addEventListener("click", action);
+
+  track.addEventListener("scroll", syncToScroll, { passive: true });
+  window.addEventListener("resize", () => showSlide(current, "instant"));
+  onClick("gallery-prev", () => showSlide(current - 1));
+  onClick("gallery-next", () => showSlide(current + 1));
+  onClick("lightbox-prev", () => showFull(current - 1));
+  onClick("lightbox-next", () => showFull(current + 1));
+  onClick("lightbox-close", () => lightbox.close());
+  onArrows(document.getElementById("gallery"), showSlide);
+  onArrows(lightbox, showFull);
+
+  slides.forEach((slide, index) =>
+    slide.querySelector(".gallery-open").addEventListener("click", () => {
+      showFull(index);
+      lightbox.showModal();
+    }),
+  );
+
+  // A click on the dark area around the photo closes the viewer.
+  lightbox.addEventListener("click", (event) => {
+    if (event.target === lightbox) lightbox.close();
+  });
+
+  markCurrent(0);
+  showSlide(0, "instant");
+}
+
 function setupProjectFilters() {
   const buttons = document.querySelectorAll(".filter-btn");
   const cards = document.querySelectorAll(".project-card");
@@ -217,6 +299,10 @@ function setupMatrixCanvas() {
   let lastFrame = 0;
 
   const resize = () => {
+    // A phone address bar sliding in or out only changes the height a little.
+    // Resizing clears the canvas, so skip it and keep the letters falling.
+    if (columns && canvas.width === window.innerWidth && Math.abs(canvas.height - window.innerHeight) < 150) return;
+
     canvas.width = window.innerWidth;
     canvas.height = window.innerHeight;
     columns = Math.floor(canvas.width / fontSize);
@@ -446,7 +532,7 @@ function setupNavigation() {
   const links = Array.from(document.querySelectorAll(".sidebar-link"));
   const toggle = document.getElementById("sidebar-toggle");
   const overlay = document.getElementById("sidebar-overlay");
-  const sectionIds = ["hero", "about", "skills", "resume", "projects", "contact"];
+  const sectionIds = ["hero", "about", "skills", "resume", "projects", "photography", "contact"];
   const sections = sectionIds
     .map((id) => document.getElementById(id))
     .filter(Boolean);
@@ -494,7 +580,7 @@ function setupNavigation() {
 
 function setupRevealAnimations() {
   const elements = document.querySelectorAll(
-    ".section-header, .terminal-window, .about-stats, .about-bio, .service-card, .skill-category, .timeline-item, .project-card, .contact-terminal, .contact-info",
+    ".section-header, .terminal-window, .about-stats, .about-bio, .service-card, .skill-category, .timeline-item, .project-card, .gallery, .contact-terminal, .contact-info",
   );
 
   elements.forEach((element) => element.classList.add("reveal"));
