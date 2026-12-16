@@ -129,6 +129,10 @@
   color: #8fc1ff;
 }
 
+.ut-row a {
+  display: inline-block;
+}
+
 .ut-line {
   display: flex;
   gap: 1ch;
@@ -161,6 +165,136 @@
   font: inherit;
 }
 
+.ut-echo:not(:first-child) {
+  margin-top: 12px;
+}
+
+.ut-block:not(:first-child) {
+  margin-top: 8px;
+}
+
+.ut-echo + .ut-block {
+  margin-top: 2px;
+}
+
+.ut-heading {
+  border-bottom: 1px solid #e95420;
+  color: #fff;
+  font-size: 1.1em;
+  font-weight: 700;
+}
+
+.ut-row {
+  display: grid;
+  grid-template-columns: minmax(0, 17ch) minmax(0, 1fr);
+  gap: 0 1ch;
+  padding: 2px 0;
+}
+
+.ut-indent {
+  padding-left: 2ch;
+}
+
+.ut-hint {
+  margin-top: 8px;
+  color: #c9b3c2;
+}
+
+.ut-key,
+.ut-accent {
+  color: #ff9c73;
+  font-weight: 700;
+}
+
+.ut-cmd,
+.ut-ok,
+.ut-file-md {
+  color: #8ae234;
+}
+
+.ut-cmd,
+.ut-strong {
+  font-weight: 700;
+}
+
+.ut-arg,
+.ut-date {
+  color: #fce94f;
+}
+
+.ut-bad,
+.ut-file-pdf {
+  color: #ff8080;
+}
+
+.ut-file-txt {
+  color: #7fe0e0;
+}
+
+.ut-tag {
+  display: inline-block;
+  margin: 1px 0;
+  padding: 0 0.7ch;
+  border-radius: 4px;
+  background: rgb(255 255 255 / 11%);
+}
+
+.ut-tone-0 {
+  color: #a6ec62;
+}
+
+.ut-tone-1 {
+  color: #9cc4ff;
+}
+
+.ut-tone-2 {
+  color: #fce94f;
+}
+
+.ut-tone-3 {
+  color: #f0b0ea;
+}
+
+.ut-tone-4 {
+  color: #7fe0e0;
+}
+
+.ut-kbd {
+  padding: 0 0.6ch;
+  border: 1px solid #8d6580;
+  border-radius: 4px;
+  background: #421433;
+  color: #fff;
+}
+
+.ut-swatch-0 {
+  background: #e95420;
+}
+
+.ut-swatch-1 {
+  background: #ff8080;
+}
+
+.ut-swatch-2 {
+  background: #fce94f;
+}
+
+.ut-swatch-3 {
+  background: #8ae234;
+}
+
+.ut-swatch-4 {
+  background: #7fe0e0;
+}
+
+.ut-swatch-5 {
+  background: #9cc4ff;
+}
+
+.ut-swatch-6 {
+  background: #f0b0ea;
+}
+
 .ut-user {
   color: #8ae234;
   font-weight: 700;
@@ -168,11 +302,6 @@
 
 .ut-dir {
   color: #8fb3e8;
-  font-weight: 700;
-}
-
-.ut-accent {
-  color: #ff8a5c;
   font-weight: 700;
 }
 
@@ -226,6 +355,10 @@
     width: auto;
     height: min(70dvh, 520px);
     resize: none;
+  }
+
+  .ut-row {
+    grid-template-columns: minmax(0, 15ch) minmax(0, 1fr);
   }
 
   .ut-titlebar {

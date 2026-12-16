@@ -17,8 +17,18 @@
   white-space: pre;
 }
 
+/* Portrait frame that follows the photo's own shape, so nothing is cropped */
+body[class] .hero-visual-card {
+  aspect-ratio: 4 / 5;
+}
+
+body[class] .hero-image-shell {
+  width: 72%;
+  aspect-ratio: auto;
+}
+
 .hero-image-shell img {
-  object-position: 45% 30%;
+  height: auto;
 }
 
 .hero-terminal-btn,
@@ -52,13 +62,11 @@
 }
 
 .about-bio {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
-  gap: 24px 40px;
-  max-width: 1200px;
+  max-width: 760px;
   margin: 40px auto 0;
-  font-size: 1rem;
-  line-height: 1.75;
+  font-size: 1.1rem;
+  line-height: 1.7;
+  text-align: center;
 }
 
 .services-grid {
@@ -109,11 +117,6 @@
 .skill-tags .tag-item {
   padding: 5px 12px;
   font-size: 0.85rem;
-}
-
-body.vp-desktop .skills-container {
-  grid-template-columns: repeat(4, 1fr);
-  gap: 20px;
 }
 
 .resume-container {
@@ -168,6 +171,17 @@ ul.timeline-text strong {
   margin-bottom: 18px;
   padding-left: 20px;
   line-height: 1.9;
+}
+
+.cert-list a,
+.cert-link {
+  color: var(--neon-blue);
+}
+
+.cert-link {
+  display: block;
+  width: fit-content;
+  margin-bottom: 10px;
 }
 
 .project-filters {
