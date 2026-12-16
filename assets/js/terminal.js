@@ -422,7 +422,7 @@
     printTree(getNode(cwd));
   });
   command("pwd", "pwd", "print current directory", () => print(span(cwd, "ut-dir")));
-  command("whoami", "whoami", "print the user", () => print(span("atharv", "ut-user")));
+  command("whoami", "whoami", "print the user", () => print(span("Atharv Agrawal", "ut-user")));
   command("date", "date", "print date and time", () => print(span(new Date().toString(), "ut-date")));
   command("echo", "echo <text>", "print text", (args) => print(args.join(" ")));
   command("history", "history", "list past commands", () =>

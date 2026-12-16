@@ -185,86 +185,144 @@ function setupEditorTabs() {
 }
 
 function setupGallery() {
+  const gallery = document.getElementById("gallery");
   const track = document.getElementById("gallery-track");
-  const count = document.getElementById("gallery-count");
+  const progress = document.getElementById("gallery-progress");
   const lightbox = document.getElementById("lightbox");
-  if (!track || !count || !lightbox) return;
+  if (!gallery || !track || !progress || !lightbox) return;
 
   const slides = Array.from(track.querySelectorAll(".gallery-slide"));
+  const openers = slides.map((slide) => slide.querySelector(".gallery-open"));
   const fullImage = document.getElementById("lightbox-image");
   const caption = document.getElementById("lightbox-caption");
+  const visibleDepth = 3; // the outermost pair is transparent, so photos load before they appear
   let current = 0;
 
-  // With a single photo there is nothing to page through.
   if (slides.length < 2) {
-    ["gallery-controls", "lightbox-prev", "lightbox-next"].forEach((id) => {
-      document.getElementById(id).hidden = true;
-    });
+    [progress, document.getElementById("lightbox-prev"), document.getElementById("lightbox-next")].forEach(
+      (element) => {
+        element.hidden = true;
+      },
+    );
   }
 
-  const markCurrent = (index) => {
-    current = index;
-    slides.forEach((slide, position) => slide.classList.toggle("active", position === index));
-    count.textContent = `${index + 1} / ${slides.length}`;
-  };
+  // Place every photo by its distance from the current one, going the short way round the loop.
+  const show = (index) => {
+    const total = slides.length;
+    const focusWasInside = track.contains(document.activeElement);
+    current = (index + total) % total;
 
-  const showSlide = (index, behavior = shouldReduceMotion() ? "instant" : "smooth") => {
-    const next = (index + slides.length) % slides.length;
-    const slide = slides[next];
-    track.scrollTo({ left: slide.offsetLeft - (track.clientWidth - slide.offsetWidth) / 2, behavior });
-    return next;
-  };
+    slides.forEach((slide, position) => {
+      let offset = (position - current + total) % total;
+      if (offset > total / 2) offset -= total;
+      const depth = Math.abs(offset);
+      slide.style.setProperty("--offset", offset);
+      slide.style.setProperty("--depth", depth);
+      slide.hidden = depth > visibleDepth;
+      slide.classList.toggle("active", depth === 0);
+      openers[position].tabIndex = depth === 0 ? 0 : -1;
+    });
 
-  // Swipes, arrows and buttons all end up here: the slide nearest the middle is current.
-  const syncToScroll = () => {
-    const middle = track.scrollLeft + track.clientWidth / 2;
-    const distances = slides.map((slide) => Math.abs(slide.offsetLeft + slide.offsetWidth / 2 - middle));
-    const nearest = distances.indexOf(Math.min(...distances));
-    if (nearest !== current) markCurrent(nearest);
+    if (focusWasInside) openers[current].focus({ preventScroll: true });
+
+    // Give the new photo its full time on screen. Rewind only to the start of this round:
+    // going back to an earlier round would fire animationiteration again and skip a photo.
+    progress.getAnimations().forEach((animation) => {
+      const { currentIteration, duration } = animation.effect.getComputedTiming();
+      animation.currentTime = (currentIteration ?? 0) * duration;
+    });
   };
 
   const showFull = (index) => {
-    const next = showSlide(index, "instant");
-    const image = slides[next].querySelector("img");
-    markCurrent(next);
-    fullImage.src = image.dataset.full || image.src;
+    show(index);
+    const shown = current;
+    const image = openers[shown].querySelector("img");
+    fullImage.src = image.src;
+    if (image.dataset.full) {
+      // Show the small copy at once, then swap in the sharp one when it arrives.
+      const large = new Image();
+      large.addEventListener("load", () => {
+        if (current === shown) fullImage.src = large.src;
+      });
+      large.src = image.dataset.full;
+    }
     fullImage.alt = image.alt;
-    caption.textContent = slides[next].querySelector(".gallery-caption")?.textContent ?? "";
+    caption.textContent = slides[shown].querySelector(".gallery-caption")?.textContent ?? "";
   };
 
-  const onArrows = (element, move) =>
+  // Arrow keys and swipes work on both the carousel and the full-screen viewer.
+  const addGestures = (element, move) => {
+    let startX = null;
+    let swiped = false;
+
     element.addEventListener("keydown", (event) => {
-      if (slides.length < 2 || (event.key !== "ArrowLeft" && event.key !== "ArrowRight")) return;
+      if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
       event.preventDefault();
       move(current + (event.key === "ArrowRight" ? 1 : -1));
     });
+    element.addEventListener("dragstart", (event) => event.preventDefault());
+    element.addEventListener("pointerdown", (event) => {
+      startX = event.clientX;
+      swiped = false;
+    });
+    window.addEventListener("pointercancel", () => {
+      startX = null;
+    });
+    window.addEventListener("pointerup", (event) => {
+      if (startX === null) return;
+      const distance = event.clientX - startX;
+      startX = null;
+      if (Math.abs(distance) < 40) return;
+      swiped = true;
+      move(current + (distance < 0 ? 1 : -1));
+    });
+    // A swipe must not also count as a click on the photo underneath.
+    element.addEventListener(
+      "click",
+      (event) => {
+        if (!swiped) return;
+        swiped = false;
+        event.stopPropagation();
+      },
+      true,
+    );
+  };
 
-  const onClick = (id, action) => document.getElementById(id).addEventListener("click", action);
+  addGestures(track, show);
+  addGestures(lightbox, showFull);
 
-  track.addEventListener("scroll", syncToScroll, { passive: true });
-  window.addEventListener("resize", () => showSlide(current, "instant"));
-  onClick("gallery-prev", () => showSlide(current - 1));
-  onClick("gallery-next", () => showSlide(current + 1));
-  onClick("lightbox-prev", () => showFull(current - 1));
-  onClick("lightbox-next", () => showFull(current + 1));
-  onClick("lightbox-close", () => lightbox.close());
-  onArrows(document.getElementById("gallery"), showSlide);
-  onArrows(lightbox, showFull);
-
-  slides.forEach((slide, index) =>
-    slide.querySelector(".gallery-open").addEventListener("click", () => {
+  openers.forEach((opener, index) => {
+    const image = opener.querySelector("img");
+    slides[index].style.setProperty("--ratio", image.getAttribute("width") / image.getAttribute("height"));
+    opener.addEventListener("click", () => {
+      if (index !== current) {
+        show(index);
+        return;
+      }
       showFull(index);
       lightbox.showModal();
-    }),
-  );
+      gallery.classList.add("viewing");
+    });
+  });
+
+  document.getElementById("lightbox-prev").addEventListener("click", () => showFull(current - 1));
+  document.getElementById("lightbox-next").addEventListener("click", () => showFull(current + 1));
+  document.getElementById("lightbox-close").addEventListener("click", () => lightbox.close());
+  lightbox.addEventListener("close", () => gallery.classList.remove("viewing"));
 
   // A click on the dark area around the photo closes the viewer.
   lightbox.addEventListener("click", (event) => {
     if (event.target === lightbox) lightbox.close();
   });
 
-  markCurrent(0);
-  showSlide(0, "instant");
+  // The progress line is the timer: each time it fills up, the next photo comes in.
+  // CSS pauses it on hover, on keyboard focus, off screen and while the viewer is open.
+  progress.addEventListener("animationiteration", () => show(current + 1));
+  new IntersectionObserver(([entry]) => gallery.classList.toggle("in-view", entry.isIntersecting), {
+    threshold: 0.3,
+  }).observe(gallery);
+
+  show(0);
 }
 
 function setupProjectFilters() {
