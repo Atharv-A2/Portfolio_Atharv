@@ -54,7 +54,10 @@
     name: text(item),
     url: item.querySelector("a")?.href,
   }));
-  const certificationsUrl = byId("certifications-link")?.href;
+  const certificationLinks = Array.from(document.querySelectorAll(".cert-link"), (link) => ({
+    label: text(link),
+    url: link.href,
+  }));
   const resumeUrl = byId("resume-link")?.href;
   const sections = Array.from(document.querySelectorAll("main section[id]"), (section) => section.id);
 
@@ -159,7 +162,7 @@
   const printCertifications = () => {
     heading("Certifications");
     certifications.forEach(({ name, url }) => success(url ? anchor(name, url) : name));
-    if (certificationsUrl) hint(anchor("View certificates on LinkedIn ↗", certificationsUrl));
+    certificationLinks.forEach(({ label, url }) => hint(anchor(`${label} ↗`, url)));
   };
 
   const printProjects = () => {
